@@ -2,10 +2,11 @@ using UnityEngine;
 
 public class ShieldProjectile : MonoBehaviour
 {
- public float speed = 2f;
+    public float speed = 2f;
     public ShieldGameManager game; // set by the game manager when it spawns this
     bool blocked = false;
- Vector3 flyAwayDirection;
+    Vector3 flyAwayDirection;
+    public int pointValue = 10;
     void Update()
     {
         // round ended -get rid of leftover projectiles
@@ -27,7 +28,7 @@ public class ShieldProjectile : MonoBehaviour
         {
           blocked = true;
             flyAwayDirection = (transform.position - creaturePos).normalized;
-              game.Blocked();
+              game.Blocked(pointValue);
             Destroy(gameObject, 0.5f);
           return;
         }

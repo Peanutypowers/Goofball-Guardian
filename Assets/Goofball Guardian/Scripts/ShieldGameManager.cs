@@ -4,13 +4,14 @@ using TMPro;
 public class ShieldGameManager : MonoBehaviour
 {
     public ShieldController shield;
-public Transform creature;
+    public Transform creature;
     public GameObject projectilePrefab;
+    public GameObject specialProjectilePrefab;
 
     public GameObject[] hearts;
-      public GameObject titleScreen;
+    public GameObject titleScreen;
     public GameObject winScreen;
-     public GameObject loseScreen;
+    public GameObject loseScreen;
     public GameObject hud; // timer, score and hearts while playing
 
     // UI texts
@@ -22,21 +23,22 @@ public Transform creature;
     public AudioSource audioSource;
     public AudioClip blockSound;
     public AudioClip hitSound;
-     public AudioClip gameOverSound;
+    public AudioClip gameOverSound;
 
     public int startLives = 3;
-       public float roundTime = 90f;
+    public float roundTime = 90f;
     public float spawnDistance = 6f;
+    public float specialSpeedMult = 0.4f;
 
     [HideInInspector] public bool playing = false;
-     bool gameOver = false;
+    bool gameOver = false;
     int lives;
     int score;
     int highScore;
     float messageTimer;
-     float timeLeft;
+    float timeLeft;
     float timePlayed;
-     float spawnTimer;
+    float spawnTimer;
     float gameOverTime;
     // feedback
     float creatureFlashTimer;
@@ -44,6 +46,8 @@ public Transform creature;
     Vector3 cameraStartPos;
     Renderer creatureRend;
     Color creatureColor;
+
+    int specialCounter = 6;
     void Start()
     {
         cameraStartPos = Camera.main.transform.position;
@@ -76,7 +80,12 @@ public Transform creature;
             spawnTimer -= Time.deltaTime;
             if (spawnTimer <= 0)
             {
-                SpawnProjectile(Mathf.Lerp(2.2f, 5f, difficulty));
+                specialCounter--; // Decrease special tomato counter. If specialCounter is 0, spawn a special yellow tomato
+                SpawnProjectile(Mathf.Lerp(2.2f, 5f, difficulty), specialCounter == 0); // Spawn projectile with speed scaling on difficulty
+                if (specialCounter == 0)
+                {
+                    specialCounter = Random.Range(1,7); // reset special counter once it hits 0 to a random number between 1 and 7
+                }
                 spawnTimer = Mathf.Lerp(1.8f, 0.6f, difficulty);
             }
         }
@@ -122,6 +131,7 @@ public Transform creature;
         timeLeft = roundTime;
         timePlayed = 0;
         spawnTimer = 1.5f;
+        specialCounter = 6;
 
         shield.Calibrate();
         UpdateHearts();
@@ -129,23 +139,33 @@ public Transform creature;
         ShowMessage("GO!");
     }
 
-    void SpawnProjectile(float speed)
+    void SpawnProjectile(float speed, bool isSpecial)
     {
         // 8 directions 
         float rad = Random.Range(0, 8) * 45f * Mathf.Deg2Rad;
         Vector3 pos = creature.position + new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0) * spawnDistance;
 
-        GameObject p = Instantiate(projectilePrefab, pos, Quaternion.identity);
-
-        ShieldProjectile projectile = p.GetComponent<ShieldProjectile>();
-        projectile.game = this;
-        projectile.speed = speed;
+        if (isSpecial)
+        {
+            GameObject p = Instantiate(specialProjectilePrefab, pos, Quaternion.identity);
+            ShieldProjectile projectile = p.GetComponent<ShieldProjectile>();
+            projectile.game = this;
+            projectile.speed = speed * specialSpeedMult; // Special Projectile moves at reduced speed to throw off the player
+        }
+        else
+        {
+            GameObject p = Instantiate(projectilePrefab, pos, Quaternion.identity);
+            ShieldProjectile projectile = p.GetComponent<ShieldProjectile>();
+            projectile.game = this;
+            projectile.speed = speed;
+        }
     }
-    public void Blocked()
+    public void Blocked(int pointValue)
     {
-        score += 10;
+        score += pointValue;
         PlaySound(blockSound);
-        ShowMessage("BLOCKED! +10");
+        ShowMessage("BLOCKED! +" + pointValue.ToString());
+        shield.ResetCooldown();
     }
     public void CreatureHit()
     {

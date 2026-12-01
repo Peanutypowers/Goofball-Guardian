@@ -132,4 +132,9 @@ public float cooldown = 0.3f;
         float projectileAngle = Mathf.Atan2(offset.y, offset.x) * Mathf.Rad2Deg;
         return Mathf.Abs(Mathf.DeltaAngle(projectileAngle, angle)) < 35f; 
     }
+
+    public void ResetCooldown()
+    {
+        cooldownTimer = 0f;
+    }
 }

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5332604493427992839}
   - component: {fileID: 5054748274743711510}
   m_Layer: 0
-  m_Name: Projectile
+  m_Name: SpecialProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e46320b9135876f4898bad3f4ccf9839, type: 2}
+  - {fileID: 2100000, guid: be49ffa07fad9744086a0cba5f7293ab, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -127,3 +127,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShieldProjectile
   speed: 2
   game: {fileID: 0}
+  pointValue: 20
