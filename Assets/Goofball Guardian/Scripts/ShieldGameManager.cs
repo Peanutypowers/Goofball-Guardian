@@ -110,7 +110,7 @@ public class ShieldGameManager : MonoBehaviour
 
         // flashes red when hit
         creatureFlashTimer -= Time.deltaTime;
-        creatureRend.material.color = creatureFlashTimer > 0 ? Color.red : creatureColor;
+        //creatureRend.material.color = creatureFlashTimer > 0 ? Color.red : creatureColor;
         // screen shake hehe
         shakeTimer -= Time.deltaTime;
 
