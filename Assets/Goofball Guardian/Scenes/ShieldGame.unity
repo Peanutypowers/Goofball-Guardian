@@ -4170,7 +4170,7 @@ MonoBehaviour:
   client: {fileID: 1902167571}
   rigidBodyId: 1
   useMouse: 0
-  distanceFromCreature: 1.6
+  distanceFromCreature: 2.6
   deadzone: 0.06
   useZForLeftRight: 0
   flipLeftRight: 0
